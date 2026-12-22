@@ -258,7 +258,7 @@ fn rustc_version_respects_rustc_env() {
     let script = fixture.dir.join("fake-rustc");
     fs::write(
         &script,
-        "#!/bin/sh\nif [ \"$1\" = \"--version\" ]; then\n  echo 'rustc 9.9.9-test'\n  exit 0\nfi\nexec /usr/bin/rustc \"$@\"\n",
+        "#!/bin/sh\nif [ \"$1\" = \"--version\" ]; then\n  echo 'rustc 9.9.9-test'\n  exit 0\nfi\nexec rustc \"$@\"\n",
     )
     .unwrap();
     fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).unwrap();
